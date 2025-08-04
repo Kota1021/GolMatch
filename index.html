@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GolMatch - ゴルフマッチングアプリ</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>⛳ GolMatch</h1>
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-link">ホーム</a>
+                <a href="#" class="nav-link">マッチング</a>
+                <a href="#" class="nav-link">プロフィール</a>
+                <a href="#" class="nav-link">メッセージ</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>ゴルフで新しい出会いを見つけよう</h2>
+            <p>同じレベルのゴルファーと繋がり、一緒にラウンドを楽しみませんか？</p>
+            <button class="cta-button" onclick="startMatching()">マッチングを始める</button>
+        </section>
+
+        <section class="matching-area" id="matchingArea" style="display: none;">
+            <div class="card-container">
+                <div class="profile-card" id="profileCard">
+                    <div class="profile-image">
+                        <img id="profileImg" src="" alt="プロフィール画像">
+                    </div>
+                    <div class="profile-info">
+                        <h3 id="profileName"></h3>
+                        <p class="age-location">
+                            <span id="profileAge"></span> • <span id="profileLocation"></span>
+                        </p>
+                        <div class="golf-info">
+                            <div class="skill-level">
+                                <span class="label">スキルレベル:</span>
+                                <span id="profileSkill" class="skill-badge"></span>
+                            </div>
+                            <div class="handicap">
+                                <span class="label">ハンディキャップ:</span>
+                                <span id="profileHandicap"></span>
+                            </div>
+                            <div class="favorite-course">
+                                <span class="label">よく行くコース:</span>
+                                <span id="profileCourse"></span>
+                            </div>
+                        </div>
+                        <p class="bio" id="profileBio"></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="pass-btn" onclick="passProfile()">👎 パス</button>
+                <button class="like-btn" onclick="likeProfile()">👍 いいね</button>
+            </div>
+        </section>
+
+        <section class="features">
+            <h2>GolMatchの特徴</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>スキルマッチング</h3>
+                    <p>同じレベルのゴルファーとマッチング</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📍</div>
+                    <h3>エリア検索</h3>
+                    <p>近くのゴルフ場でプレイする相手を探せます</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>チャット機能</h3>
+                    <p>マッチした相手とメッセージでやり取り</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="match-notification" id="matchNotification" style="display: none;">
+        <div class="notification-content">
+            <h3>🎉 マッチしました！</h3>
+            <p>相手もあなたにいいねしました</p>
+            <button onclick="closeNotification()">メッセージを送る</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
